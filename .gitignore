@@ -1,0 +1,3 @@
+__pycache__/
+# PNG crudos de Blender: se regeneran con herramientas/generar.sh
+img/*.png
