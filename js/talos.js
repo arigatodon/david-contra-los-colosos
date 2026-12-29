@@ -9,7 +9,7 @@ const T_PISTONES = [[80, 200, -1700, -1870, .9]];
 const T_REJAS = [-1500, -3000];
 
 const Talos = Object.assign(Object.create(Goliat), {
-  clave: 'talos', nombre: 'Talos', cartel: 'Talos, el gigante de bronce', lema: 'Una máquina de guerra con icor hirviendo en las venas. Arráncale el clavo del talón, entra por la herida y apaga su corazón desde dentro.',
+  clave: 'talos', nombre: 'Talos', cartel: 'Talos, el gigante de bronce', lema: 'Una máquina de guerra con icor hirviendo en las venas.',
   fin: 'Talos se apaga', finTexto: 'El bronce se enfría. Dentro ya no late nada.', sinHito: true,
   titulares: [['El clavo del talón', 'Rompe las válvulas de sus muslos y arranca el clavo'], ['Las entrañas', 'Sube entre engranajes: el icor hirviendo te persigue'], ['El corazón', 'Dispara a plena carga por los huecos del escudo giratorio']],
   nivel: {

@@ -27,7 +27,12 @@ const Juego = {
   elegir(coloso) {
     G = coloso; cargarNivel(G.nivel); J.hito = null; J.reiniciar(); G.reiniciar(); M.reiniciar(); $('lema').textContent = G.lema; $('record').textContent = '';
     const r = leer(G.clave); if (r) $('record').textContent = `Tu mejor tiempo contra ${G.nombre}: ${reloj(r)}`;
-    document.querySelectorAll('#colosos button').forEach((b, i) => { b.setAttribute('aria-pressed', COLOSOS[i] === G); b.classList.toggle('vencido', !!COLOSOS[i] && !!leer(COLOSOS[i].clave)); });
+    // Solo se muestran los colosos ya descubiertos; con uno solo no hay nada que elegir
+    const vistos = COLOSOS.filter(descubierto); $('colosos').hidden = vistos.length < 2;
+    $('colosos').replaceChildren(...vistos.map(k => {
+      const b = document.createElement('button'); b.textContent = `${COLOSOS.indexOf(k) + 1} ${k.nombre}`; b.setAttribute('aria-pressed', k === G); b.classList.toggle('vencido', !!leer(k.clave));
+      b.onclick = () => { this.elegir(k); $('colosos').querySelector('[aria-pressed=true]').focus(); }; return b;
+    }));
   },
   nueva() { this.tiempo = 0; this.muertes = 0; this.preparar(1); this.estado = 'intro'; this.t = 0; },
   preparar(fase, conservarEstandarte = false) {
@@ -52,13 +57,17 @@ const Juego = {
 };
 function finalizar() { Juego.estado = 'final'; Juego.t = 0; Juego.lento = 1.4; M.cuervos = []; M.rocas = []; if (J.modo !== 'suelo') J.soltar(J.dir * 200, -200, 99); J.inv = 99; }
 const reloj = s => `${s / 60 | 0}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const leer = k => { try { return +localStorage.getItem('colosos.' + k) || 0; } catch { return 0; } };
+const marcas = {}; // respaldo en memoria para navegadores sin almacenamiento
+const leer = k => { try { return +localStorage.getItem('colosos.' + k) || marcas[k] || 0; } catch { return marcas[k] || 0; } };
+// Un coloso aparece al vencer al anterior
+const descubierto = (k, i) => i === 0 || !!leer(k.clave) || !!leer(COLOSOS[i - 1].clave);
 function victoria() {
   Juego.estado = 'victoria';
   const mejor = leer(G.clave), nuevo = !mejor || Juego.tiempo < mejor, sig = COLOSOS[COLOSOS.indexOf(G) + 1];
+  if (nuevo) marcas[G.clave] = Juego.tiempo;
   if (nuevo) try { localStorage.setItem('colosos.' + G.clave, Juego.tiempo); } catch { /* sin almacenamiento */ }
   const marca = nuevo ? 'Es tu mejor tiempo.' : `Tu mejor tiempo: ${reloj(mejor)}`;
-  Juego.panel(G.fin, `${G.finTexto ? G.finTexto + '\n' : ''}Tiempo: ${reloj(Juego.tiempo)}. Caídas: ${Juego.muertes}.\n${marca}`, sig ? `Siguiente: ${sig.nombre}` : 'Volver a los colosos', () => {
+  Juego.panel(G.fin, `${G.finTexto ? G.finTexto + '\n' : ''}Tiempo: ${reloj(Juego.tiempo)}. Caídas: ${Juego.muertes}.\n${marca}`, sig ? 'Seguir' : 'Volver a los colosos', () => {
     if (sig) { Juego.elegir(sig); Juego.nueva(); } else { Juego.estado = 'titulo'; Juego.elegir(G); $('titulo').hidden = false; } });
 }
 
@@ -184,9 +193,8 @@ function cuadro(ahora) {
   dibujar(); Tactil.refrescar();
 }
 Tactil.iniciar();
-document.querySelectorAll('#colosos button').forEach((b, i) => { b.disabled = true; b.onclick = () => Juego.elegir(COLOSOS[i]); });
 $('jugar').disabled = true;
 const listo = Arte.cargar(p => { $('jugar').textContent = `Cargando ${Math.round(p * 100)} %`; }).then(() => {
-  COLOSOS.forEach(k => k.crear()); Juego.elegir(COLOSOS.find(k => !leer(k.clave)) || Goliat); $('jugar').textContent = 'Empezar'; $('jugar').disabled = false; document.querySelectorAll('#colosos button').forEach((b, i) => { b.disabled = !COLOSOS[i]; });
+  COLOSOS.forEach(k => k.crear()); Juego.elegir(COLOSOS.find(k => !leer(k.clave)) || Goliat); $('jugar').textContent = 'Empezar'; $('jugar').disabled = false;
   requestAnimationFrame(t => { antes = t; cuadro(t); });
 }).catch(e => { console.error(e); $('jugar').textContent = 'No se pudieron cargar los gráficos. Recarga la página'; });

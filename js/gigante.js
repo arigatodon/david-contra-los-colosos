@@ -95,7 +95,7 @@ function ik(ax, ay, bx, by, l1, l2, s) {
 }
 
 const Goliat = {
-  clave: 'goliat', nombre: 'Goliat', cartel: 'Goliat, 150 metros', lema: 'Tú mides 2 metros. Él mide 150. Trépalo, rompe sus sellos y termina con una piedra en la frente.',
+  clave: 'goliat', nombre: 'Goliat', cartel: 'Goliat, 150 metros', lema: 'Tú mides 2 metros. Él mide 150.',
   fin: 'Goliat ha caído', finTexto: '', camFinal: { x: 500, w: 5200, h: 3700 },
   titulares: [['Las rodillas', 'Trepa por sus piernas y rompe los dos sellos'], ['El torso', 'Vientre, brazo y corazón: tres sellos más arriba'], ['La frente', 'Rompe el casco con piedras y remata con una a plena carga']],
   nivel: {

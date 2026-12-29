@@ -4,7 +4,7 @@ const K_N = 13, K_X = 1200, CUBIERTA = -211;
 const K_BRAZOS = [{ bx: -1090, f: [1], sello: 1 }, { bx: -330, f: [1], sello: 1 }, { bx: 520, f: [1], sello: 1, arm: 90 }, { bx: 1010, f: [1, 2] }, { bx: -340, f: [2], sello: 2 }, { bx: -760, f: [3] }, { bx: 1720, f: [3] }];
 
 const Kraken = Object.assign(Object.create(Goliat), {
-  clave: 'kraken', nombre: 'Kraken', cartel: 'Kraken, el que hunde los barcos', lema: 'Tormenta, un barco y algo enorme debajo. Trepa por sus tentáculos, sácalos del agua uno a uno y clávale el arpón en las fauces.',
+  clave: 'kraken', nombre: 'Kraken', cartel: 'Kraken, el que hunde los barcos', lema: 'Tormenta, un barco y algo enorme debajo.',
   fin: 'El mar se calma', finTexto: 'El Kraken vuelve al fondo. Amanece.', camFinal: { x: 300, w: 4300, h: 3000 }, usarNombre: 'Disparar arpón', sinHito: true,
   titulares: [['Los tentáculos', 'Salta a ellos, trepa y rompe sus tres sellos'], ['El barco se parte', 'Rompe el sello del tentáculo y escala hasta sus ojos'], ['Las fauces', 'Cuando abra la boca, dispárale con la ballesta del barco']],
   nivel: {

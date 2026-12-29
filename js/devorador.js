@@ -6,7 +6,7 @@ const D_ISLAS = [[-150, 150, -230, 0, 0], [-560, -340, -420, 50, .5], [340, 560,
 const D_SOPLOS = [[-790, -1690, -120], [790, -1690, -120], [0, -700, -120]];
 
 const Devorador = Object.assign(Object.create(Goliat), {
-  clave: 'devorador', nombre: 'El Devorador', cartel: 'El Devorador de Mundos', lema: 'Una boca del tamaño del cielo ha venido a tragarse el mundo. Tú solo no puedes. Los colosos que venciste vuelven para pelear a tu lado.',
+  clave: 'devorador', nombre: 'El Devorador', cartel: 'El Devorador de Mundos', lema: 'Una boca del tamaño del cielo ha venido a tragarse el mundo.',
   fin: 'El mundo sigue aquí', finTexto: 'David y los cinco colosos ven amanecer.', camFinal: { x: 350, w: 7200, h: 5000 }, sinHito: true, usarNombre: 'Mano de Goliat', radioPan: 38,
   titulares: [['El último suelo', 'Súbete a la mano de Goliat: él te lanzará contra los ojos'], ['El cielo roto', 'Dirige a Quetzalcóatl y dispara a los ojos de la corona'], ['Dentro de la boca', 'Rompe las tres venas y luego el corazón del Devorador']],
   nivel: {

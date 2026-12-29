@@ -5,7 +5,7 @@ const O_BORDE = 45, O_CENTRO = { x: 0, y: -1330 };
 const difAng = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 const Ofanim = Object.assign(Object.create(Goliat), {
-  clave: 'ofanim', nombre: 'Ofanim', cartel: 'Ofanim, la rueda dentro de la rueda', lema: 'Ruedas dentro de ruedas, llenas de ojos. En ellas no hay arriba ni abajo: camina por dentro, ciega sus ojos y sostén la mirada del último.',
+  clave: 'ofanim', nombre: 'Ofanim', cartel: 'Ofanim, la rueda dentro de la rueda', lema: 'Ruedas dentro de ruedas, llenas de ojos.',
   fin: 'El ojo se cierra', finTexto: '«No temas», dice una voz. La rueda vuelve al cielo.', camFinal: { x: 0, w: 4200, h: 3300 },
   titulares: [['La rueda mayor', 'Salta bajo la rueda para subirte y ciega sus tres ojos'], ['Rueda dentro de la rueda', 'Mantén el salto para pasar a las ruedas interiores'], ['La mirada', 'Esquiva sus rayos y dispárale a plena carga cuando abra las alas']],
   nivel: {
@@ -45,6 +45,7 @@ const Ofanim = Object.assign(Object.create(Goliat), {
   abierto(s) { return s.fase === 3 ? this.expuesto > 0 : s.arm > 0 || this.aturdido > 0 || (this.t + s.des) % 4.4 < 3; },
   activos() { return this.sellos.filter(s => s.fase === this.fase && s.hp > 0 && (s.fase < 3 || this.expuesto > 0)); },
   parteEn: () => null,
+  posar() {}, // no tiene el esqueleto de Goliat: las ruedas giran en actualizar()
 
   // ---------- David sobre las ruedas ----------
   colocar() {

@@ -11,7 +11,7 @@ const POSES = [
 const VIENTOS = [-1500, 1560]; // corrientes de aire: mantén el salto dentro para subir
 
 const Quetzal = Object.assign(Object.create(Goliat), {
-  clave: 'quetzal', nombre: 'Quetzalcóatl', cartel: 'Quetzalcóatl, 360 metros', lema: 'La serpiente emplumada, 360 metros de viento y plumas. Corre por su lomo, rompe sus sellos y apunta a la garganta.',
+  clave: 'quetzal', nombre: 'Quetzalcóatl', cartel: 'Quetzalcóatl, 360 metros', lema: 'La serpiente emplumada: 360 metros de viento y plumas.',
   fin: 'Quetzalcóatl asciende', finTexto: 'No ha muerto: se ha convertido en el lucero del alba.', camFinal: { x: 0, w: 5000, h: 3700 },
   titulares: [['El lomo', 'Sube por la cola y rompe los tres sellos'], ['El vuelo', 'Alza el vuelo: planea en las corrientes de aire para alcanzarla'], ['La garganta', 'Cuando abra la boca, lánzale piedras a plena carga']],
   nivel: {

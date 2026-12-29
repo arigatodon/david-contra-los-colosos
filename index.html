@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;800&family=Caesar+Dressing&display=swap">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
 <canvas id="lienzo" aria-label="Juego David contra los colosos"></canvas>
@@ -19,11 +19,12 @@
 <main id="titulo" class="capa">
   <div class="cartel">
     <h1>David contra los colosos</h1>
-    <nav id="colosos" aria-label="Elige coloso">
-      <button>1 Goliat</button><button>2 Quetzalcóatl</button><button>3 Ofanim</button><button>4 Kraken</button><button>5 Talos</button><button>6 El Devorador</button>
-    </nav>
+    <nav id="colosos" aria-label="Elige coloso" hidden></nav>
     <p class="lema" id="lema"></p>
     <button id="jugar">Cargando</button>
+    <p id="record"></p>
+    <details>
+    <summary>Controles</summary>
     <dl class="teclado">
       <div><dt>A D</dt><dd>Correr</dd></div>
       <div><dt>W S</dt><dd>Agarrarse y trepar</dd></div>
@@ -32,11 +33,10 @@
       <div><dt>1 2 3</dt><dd>Espada, honda, arco</dd></div>
       <div><dt>Clic</dt><dd>Atacar; mantener, cargar</dd></div>
       <div><dt>J</dt><dd>Atacar con puntería automática</dd></div>
-      <div><dt>E / F</dt><dd>Usar lo que haya cerca / llamar aliados</dd></div>
+      <div><dt>E</dt><dd>Usar lo que haya cerca</dd></div>
       <div><dt>Q</dt><dd>Alejar la vista</dd></div>
       <div><dt>P / M</dt><dd>Pausa / silencio</dd></div>
     </dl>
-    <p id="record"></p>
     <dl class="dedos">
       <div><dt>Palanca</dt><dd>Correr; arriba, agarrarse y trepar</dd></div>
       <div><dt>Saltar</dt><dd>Mantener para planear</dd></div>
@@ -45,6 +45,7 @@
       <div><dt>Arma</dt><dd>Cambia espada, honda y arco</dd></div>
       <div><dt>Pantalla</dt><dd>Gira el celular en horizontal</dd></div>
     </dl>
+    </details>
   </div>
 </main>
 
@@ -68,18 +69,18 @@
   </div>
 </section>
 
-<script src="js/util.js"></script>
-<script src="js/arte.js"></script>
-<script src="js/sonido.js"></script>
-<script src="js/gigante.js"></script>
-<script src="js/quetzal.js"></script>
-<script src="js/ofanim.js"></script>
-<script src="js/kraken.js"></script>
-<script src="js/talos.js"></script>
-<script src="js/devorador.js"></script>
-<script src="js/mundo.js"></script>
-<script src="js/jugador.js"></script>
-<script src="js/tactil.js"></script>
-<script src="js/juego.js"></script>
+<script src="js/util.js?v=2"></script>
+<script src="js/arte.js?v=2"></script>
+<script src="js/sonido.js?v=2"></script>
+<script src="js/gigante.js?v=2"></script>
+<script src="js/quetzal.js?v=2"></script>
+<script src="js/ofanim.js?v=2"></script>
+<script src="js/kraken.js?v=2"></script>
+<script src="js/talos.js?v=2"></script>
+<script src="js/devorador.js?v=2"></script>
+<script src="js/mundo.js?v=2"></script>
+<script src="js/jugador.js?v=2"></script>
+<script src="js/tactil.js?v=2"></script>
+<script src="js/juego.js?v=2"></script>
 </body>
 </html>

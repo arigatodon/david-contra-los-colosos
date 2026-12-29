@@ -6,6 +6,8 @@ Se juega en https://arigatodon.github.io/david-contra-los-colosos/. En local bas
 
 ## Colosos
 
+Al principio solo está Goliat. Cada coloso aparece al vencer al anterior, y los ya descubiertos se pueden repetir desde la portada.
+
 | N.º | Coloso | Estado | Idea central |
 |---|---|---|---|
 | 1 | Goliat | Listo | Trepar a un gigante que pelea de pie |
